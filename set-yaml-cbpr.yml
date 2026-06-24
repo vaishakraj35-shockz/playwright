@@ -1,0 +1,38 @@
+name: cbpr-pr-$(Date:yyyyMMdd)$(Rev:.r)
+
+pr:
+  branches:
+    include:
+      - '*'
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: Use Node.js 20
+
+  - script: npm ci
+    displayName: Install dependencies
+
+  - script: node scripts/lint-changed.js
+    displayName: Lint changed files
+
+  - script: node scripts/test-runner.js --suite=cbpr
+    displayName: Run Playwright tests (ISO20022 CBPR+)
+
+  - task: PublishTestResults@2
+    displayName: Publish JUnit test results
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: tests/test-results/junit.xml
+      failTaskOnFailedTests: true
+      testRunTitle: ISO20022 CBPR+ Playwright PR

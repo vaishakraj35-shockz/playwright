@@ -1,0 +1,87 @@
+{
+  "Playwright test case": {
+    "prefix": ["pwtest", "test"],
+    "scope": "typescript,javascript",
+    "body": [
+      "test('${1:test name}', async ({ page }) => {",
+      "\tawait page.goto('${2:https://example.com}');",
+      "",
+      "\t${0:// steps and assertions}",
+      "});"
+    ],
+    "description": "Single Playwright test with page fixture"
+  },
+  "Playwright test describe block": {
+    "prefix": ["pwdescribe", "describe"],
+    "scope": "typescript,javascript",
+    "body": [
+      "test.describe('${1:feature name}', () => {",
+      "\ttest.beforeEach(async ({ page }) => {",
+      "\t\tawait page.goto('${2:https://example.com}');",
+      "\t});",
+      "",
+      "\ttest('${3:test name}', async ({ page }) => {",
+      "\t\t${0}",
+      "\t});",
+      "});"
+    ],
+    "description": "Grouped tests with beforeEach hook"
+  },
+  "Playwright beforeEach": {
+    "prefix": ["pwbefore", "beforeEach"],
+    "scope": "typescript,javascript",
+    "body": [
+      "test.beforeEach(async ({ page }) => {",
+      "\tawait page.goto('${1:https://example.com}');",
+      "\t${0}",
+      "});"
+    ],
+    "description": "Run setup before each test in a describe block"
+  },
+  "Playwright imports": {
+    "prefix": ["pwimport", "playwright-import"],
+    "scope": "typescript,javascript",
+    "body": ["import { test, expect } from '@playwright/test';", "$0"],
+    "description": "Standard Playwright test imports"
+  },
+  "Playwright expect visible": {
+    "prefix": ["pwexpect", "expect-visible"],
+    "scope": "typescript,javascript",
+    "body": [
+      "await expect(page.getByRole('${1:button}', { name: '${2:Submit}' })).toBeVisible();"
+    ],
+    "description": "Assert element is visible by role"
+  },
+  "Playwright getByRole click": {
+    "prefix": ["pwclick", "getByRole-click"],
+    "scope": "typescript,javascript",
+    "body": [
+      "await page.getByRole('${1:button}', { name: '${2:Submit}' }).click();"
+    ],
+    "description": "Click element by accessible role"
+  },
+  "Playwright fill input": {
+    "prefix": ["pwfill", "getByLabel-fill"],
+    "scope": "typescript,javascript",
+    "body": [
+      "await page.getByLabel('${1:Email}').fill('${2:value}');"
+    ],
+    "description": "Fill a labeled form field"
+  },
+  "Playwright page goto": {
+    "prefix": ["pwgoto", "goto"],
+    "scope": "typescript,javascript",
+    "body": ["await page.goto('${1:https://example.com}');"],
+    "description": "Navigate to URL"
+  },
+  "Playwright test step": {
+    "prefix": ["pwstep", "test-step"],
+    "scope": "typescript,javascript",
+    "body": [
+      "await test.step('${1:step name}', async () => {",
+      "\t${0}",
+      "});"
+    ],
+    "description": "Named step for reports and debugging"
+  }
+}

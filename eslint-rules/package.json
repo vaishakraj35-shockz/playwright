@@ -1,0 +1,16 @@
+{
+  "name": "eslint-plugin-playwright-custom-rules",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom ESLint plugin placeholders for Playwright framework rules",
+  "main": "index.js",
+  "type": "commonjs",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "playwright"
+  ],
+  "peerDependencies": {
+    "eslint": ">=8.0.0"
+  }
+}

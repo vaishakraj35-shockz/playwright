@@ -1,0 +1,82 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Caribbean Payment Flow (pacs.008 -> pacs.002)', () => {
+
+  // Generating testing properties dynamically
+  //const uetr = "e3b0c442-8c11-11ec-b909-0242ac120002"; 
+  const msgId = `MSG${Date.now()}`;
+  const endToEndId = `E2E${Math.floor(Math.random() * 1000000)}`;
+
+  // 1. Defining Caribbean BICs & Currency Code
+  const instructingBankBIC = "NBDODODMXXX"; // Barbados Bank
+  const instructedBankBIC = "NCBJJMKXXXX";   // National Commercial Bank Jamaica
+  const currencyCode = "BBD";               // East Caribbean Dollar
+
+  const pacs008Payload = `<?xml version="1.0" encoding="UTF-8"?>
+  <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+    <FIToFICstmrCdtTrf>
+      <GrpHdr>
+        <MsgId>${msgId}</MsgId>
+        <CreDtTm>${new Date().toISOString()}</CreDtTm>
+        <NbOfTxs>1</NbOfTxs>
+        <SttlmInf>
+          <SttlmMtd>CLRG</SttlmMtd>
+        </SttlmInf>
+      </GrpHdr>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>${endToEndId}</EndToEndId>
+          <UETR>${uetr}</UETR>
+        </PmtId>
+        <!-- 2. Set the Caribbean Currency Attribute here -->
+        <IntrBkSttlmAmt BDD="${currencyCode}">5500.00</IntrBkSttlmAmt>
+        <!-- 3. Instructing Agent BIC (Sender Bank) -->
+        <InstgAgt>
+          <FinInstnId>
+            <BICFI>${instructingBankBIC}</BICFI>
+          </FinInstnId>
+        </InstgAgt>
+
+        <!-- 4. Instructed Agent BIC (Receiver Bank) -->
+        <InstdAgt>
+          <FinInstnId>
+            <BICFI>${instructedBankBIC}</BICFI>
+          </FinInstnId>
+        </InstdAgt>
+
+        <Dbtr>
+          <Nm>Caribbean Export Ltd</Nm>
+        </Dbtr>
+        <Cdtr>
+          <Nm>Island Distributors Ltd</Nm>
+        </Cdtr>
+      </CdtTrfTxInf>
+    </FIToFICstmrCdtTrf>
+  </Document>`;
+
+  test('Positive Path: Process pacs.008 with XCD and verify clearing status in UI', async ({ request, page }) => {
+    // Inject the pacs.008 payload via API
+    const response = await request.post('/api/v1/iso20022/pacs008', {
+      headers: {
+        'Content-Type': 'application/xml',
+        'Authorization': 'Bearer test-token-123'
+      },
+      data: pacs008Payload
+    });
+
+    // Assert API accepted the message structure
+    expect(response.status()).toBe(200); //ASCP
+    //status code ,basically validate the headers , assertions (Positive& negitive)
+
+    // Navigate to UI Payment Dashboard to confirm receipt // reporting// search to e2eid // we will fill the e2eid
+    await page.goto('/backoffice/payments');
+    await page.locator('[placeholder="Search by E2E"]').fill(E2E);
+    await page.keyboard.press('Enter');
+
+    // Assert UI shows accurate values and BICs
+    await expect(page.locator('.currency-cell')).toHaveText('BDD');
+    await expect(page.locator('.amount-cell')).toHaveText('5,500.00');
+    await expect(page.locator('.sender-bic')).toHaveText(instructingBankBIC);
+    await expect(page.locator('.status-badge')).toHaveText('Settled');
+  });
+});

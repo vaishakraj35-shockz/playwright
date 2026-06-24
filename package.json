@@ -1,0 +1,35 @@
+{
+  "name": "playwright_automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:demo": "playwright test tests/functional/rsa --project=chromium",
+    "test:demo:smoke": "playwright test tests/functional/rsa --project=chromium --grep @smoke",
+    "test:demo:chrome": "node scripts/ensure-chrome.js && playwright test tests/functional/rsa --project=chrome",
+    "test:demo:chrome:headed": "node scripts/ensure-chrome.js && playwright test tests/functional/rsa --project=chrome --headed",
+    "test:demo:chrome:smoke": "node scripts/ensure-chrome.js && playwright test tests/functional/rsa --project=chrome --grep @smoke",
+    "test:cibc": "node scripts/test-runner.js --suite=cibc",
+    "test:chromium": "playwright test --project=chromium",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:cbpr": "node scripts/test-runner.js --suite=cbpr",
+    "lint:changed": "node scripts/lint-changed.js",
+    "ensure:chrome": "node scripts/ensure-chrome.js",
+    "test:chrome:headed": "node scripts/ensure-chrome.js && playwright test --project=chrome --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1",
+    "eslint": "^10.4.0",
+    "typescript": "^5.9.3"
+  }
+}

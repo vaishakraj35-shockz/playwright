@@ -1,0 +1,15 @@
+{
+  "workbench.colorTheme": "Dark Modern",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "editor.suggest.showSnippets": true,
+  "editor.tabCompletion": "on",
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+  "editor.inlineSuggest.enabled": true,
+  "playwright.reuseBrowser": true,
+  "playwright.pickLocatorCopyToClipboard": false
+}
